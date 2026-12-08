@@ -3,58 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>怪獸之王哥吉拉的歷史</title>
+<title>怪獸之王哥吉拉互動歷史館</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0d1117; color: #e6edf3; font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; line-height: 1.8; }
-  header { text-align: center; padding: 56px 16px; background: linear-gradient(160deg, #0d1117, #0b3a53); }
-  h1 { font-size: clamp(2rem, 6vw, 3rem); color: #6fe3ff; }
-  main { max-width: 760px; margin: 0 auto; padding: 24px 16px; }
-  h2 { color: #6fe3ff; margin: 32px 0 16px; }
-  .era { background: #161b22; border-left: 4px solid #6fe3ff; border-radius: 8px; padding: 16px 20px; margin-bottom: 16px; }
-  .era h3 { color: #ffb86b; font-size: 1.15rem; }
-  ul { padding-left: 1.4em; }
-  footer { text-align: center; padding: 24px; color: #8b949e; font-size: .9rem; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#e6edf3;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.8}
+header{text-align:center;padding:48px 16px;background:linear-gradient(160deg,#0d1117,#0b3a53)}
+h1{font-size:clamp(1.8rem,6vw,3rem);color:#6fe3ff}
+h2{color:#6fe3ff;margin:40px 0 14px}
+h3{color:#ffb86b}
+main{max-width:820px;margin:auto;padding:16px}
+.tabs{position:sticky;top:0;background:#0d1117;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;z-index:2}
+button{font:inherit;cursor:pointer;background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:20px;padding:6px 16px}
+button.on,button:hover{border-color:#6fe3ff;color:#6fe3ff}
+.card{background:#161b22;border-radius:12px;padding:20px;margin-top:12px}
+.scene{width:100%;height:auto;border-radius:8px;display:block;margin:12px 0}
+.drop{display:block;border:2px dashed #30363d;border-radius:8px;padding:16px;text-align:center;cursor:pointer;color:#8b949e;margin-top:14px}
+.drop img{max-width:100%;border-radius:8px;display:block;margin:auto}
+details{border-bottom:1px solid #30363d;padding:8px 0}
+summary{cursor:pointer;font-weight:bold}
+input[type=search]{width:100%;font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #30363d;background:#161b22;color:#e6edf3}
+#quiz button{display:block;width:100%;text-align:left;margin-top:8px}
+#quiz button.right{border-color:#3fb950;color:#3fb950}
+#quiz button.wrong{border-color:#f85149;color:#f85149}
+footer{text-align:center;color:#8b949e;padding:24px;font-size:.9rem}
 </style>
 </head>
 <body>
 <header>
-  <h1>怪獸之王：哥吉拉</h1>
-  <p>從 1954 年走到今天的銀幕傳奇</p>
+  <h1>怪獸之王：哥吉拉互動歷史館</h1>
+  <p>點選時期、搜尋作品、挑戰小測驗</p>
 </header>
 <main>
-  <h2>誕生背景</h2>
-  <p>1954 年 11 月 3 日，日本東寶公司推出電影《哥吉拉》，由本多豬四郎執導、圓谷英二負責特效。故事中，沉睡的古代生物受氫彈試爆影響而現身並摧毀東京，反映了戰後日本對核武的恐懼。「ゴジラ」這個名字一般認為是由「大猩猩（gorilla）」與「鯨魚（kujira）」組合而成。</p>
+  <h2>時代導覽</h2>
+  <nav class="tabs" id="tabs"></nav>
+  <section class="card" id="era"></section>
 
-  <h2>各時期演變</h2>
-  <section class="era">
-    <h3>昭和系列（1954–1975）</h3>
-    <p>哥吉拉從恐怖的破壞者，逐漸變成保衛地球的英雄。摩斯拉、王者基多拉、機械哥吉拉等知名怪獸陸續登場。</p>
-  </section>
-  <section class="era">
-    <h3>平成系列（1984–1995）</h3>
-    <p>1984 年重啟，回歸威脅者的形象，劇情更加連貫。1995 年《哥吉拉 vs 戴斯特洛伊亞》描寫了哥吉拉之死。</p>
-  </section>
-  <section class="era">
-    <h3>千禧系列（1999–2004）</h3>
-    <p>多數作品各自獨立、嘗試不同風格。2004 年《哥吉拉：最後戰役》作為 50 週年紀念作。</p>
-  </section>
-  <section class="era">
-    <h3>令和時代（2016 至今）</h3>
-    <p>2016 年《正宗哥吉拉》由庵野秀明擔任總導演。2023 年山崎貴執導的《哥吉拉-1.0》榮獲奧斯卡最佳視覺效果獎，是系列首座奧斯卡。續作《哥吉拉-0.0》於 2026 年 11 月 3 日在日本上映。</p>
-  </section>
+  <h2>作品年表</h2>
+  <input type="search" id="q" placeholder="輸入年份或片名，例如 1964、摩斯拉" aria-label="搜尋作品">
+  <div class="card" id="films"></div>
 
-  <h2>走向世界</h2>
-  <ul>
-    <li>1998 年：美國好萊塢首次翻拍《酷斯拉》。</li>
-    <li>2014 年：傳奇影業推出《哥吉拉》，展開「怪獸宇宙」。</li>
-    <li>2021 年：《哥吉拉大戰金剛》上映。</li>
-    <li>2024 年：《哥吉拉與金剛：新帝國》上映。</li>
-  </ul>
+  <h2>知名怪獸</h2>
+  <div class="card">
+    <details><summary>摩斯拉</summary><p>巨大蛾類怪獸，1961 年以個人電影登場，常被描寫為守護者。</p></details>
+    <details><summary>拉頓</summary><p>翼龍型怪獸，1956 年以個人電影登場，之後多次與哥吉拉同台。</p></details>
+    <details><summary>王者基多拉</summary><p>三頭金色飛龍，1964 年初登場，是最具代表性的宿敵。</p></details>
+    <details><summary>機械哥吉拉</summary><p>以哥吉拉為原型的機械兵器，1974 年初登場。</p></details>
+  </div>
 
-  <h2>文化意義</h2>
-  <p>哥吉拉不只是一頭巨大怪獸，也象徵核災、天災與人類的傲慢。七十多年來，牠隨著時代不斷改變樣貌，成為日本流行文化最具代表性的角色之一。</p>
+  <h2>知識小測驗</h2>
+  <div class="card" id="quiz"></div>
 </main>
-<footer>本頁為簡介用途</footer>
+<footer>非官方介紹網頁。插圖為原創場景示意；自行加入的圖片僅在本次瀏覽顯示。</footer>
+
+<script>
+const scene=(sky,body,label)=>`<svg class="scene" viewBox="0 0 600 220" role="img" aria-label="${label}"><rect width="600" height="220" fill="${sky}"/>${body}</svg>`;
+const city=c=>[30,90,140,220,290,350,430,500].map((x,i)=>`<rect x="${x}" y="${120-(i%3)*30}" width="45" height="${100+(i%3)*30}" fill="${c}"/>`).join('');
+const sea='<path d="M0 160Q75 130 150 160T300 160T450 160T600 160V220H0Z" fill="#0b4f6c"/>';
+const eras=[
+ {name:'起源 1954',img:scene('#33242b','<circle cx="300" cy="150" r="75" fill="#ffb347"/>'+sea,'海平面上的爆炸光芒'),
+  text:'東寶於 1954 年 11 月 3 日推出首部《哥吉拉》，本多豬四郎執導、圓谷英二負責特效、伊福部昭配樂。同年日本漁船「第五福龍丸」在比基尼環礁氫彈試爆中受到輻射汙染，核武陰影深深影響了本片。',
+  points:['由演員穿著皮套在微縮城市中拍攝','中島春雄是初代皮套演員','名稱一般認為來自 gorilla 與 kujira（鯨魚）']},
+ {name:'昭和 1954–1975',img:scene('#5b8fb9','<circle cx="500" cy="50" r="28" fill="#fff3b0"/>'+city('#23395b'),'晴空下的城市'),
+  text:'共 15 部。1955 年續集開啟「怪獸對怪獸」的形式，1962 年與金剛交手更掀起熱潮。之後觀眾以兒童為主，哥吉拉逐漸從災難象徵轉為地球守護者。',
+  points:['王者基多拉、機械哥吉拉登場','1971 年《哥吉拉對黑多拉》以公害為主題']},
+ {name:'平成 1984–1995',img:scene('#1b1f3b',city('#4a4e8f')+'<path d="M0 205H600" stroke="#ff7b54" stroke-width="14"/>','夜晚的都市'),
+  text:'共 7 部。1984 年版忽略多數昭和續作，直接承接初代，讓哥吉拉重新成為威脅。劇情前後連貫，加入基因工程、時間旅行等科幻元素。',
+  points:['1989 年對上碧奧蘭蒂','1995 年以哥吉拉之死作結']},
+ {name:'千禧 1999–2004',img:scene('#12343b','<g fill="#e1b382">'+[60,160,250,380,470,540].map((x,i)=>`<circle cx="${x}" cy="${30+(i%3)*25}" r="4"/>`).join('')+'</g>'+city('#2d545e'),'星空下的城市'),
+  text:'共 6 部。多數作品彼此獨立，各自重新詮釋設定，讓不同導演嘗試不同風格。2004 年的 50 週年作品《最後戰役》集合大量怪獸。',
+  points:['2001 年版由金子修介執導','2004 年後日本真人電影暫停多年']},
+ {name:'令和 2016–',img:scene('#0a1128','<path d="M300 0L250 220H350Z" fill="#6fe3ff" opacity=".35"/>'+city('#1c2541'),'城市中的藍色光束'),
+  text:'《正宗哥吉拉》由庵野秀明任總導演、樋口真嗣任監督，反映 311 震災後的危機應變。《哥吉拉-1.0》以戰後日本為舞台，獲奧斯卡最佳視覺效果獎；續作《哥吉拉-0.0》描寫兩年後的故事。',
+  points:['2017–2018 年推出動畫電影三部曲','《哥吉拉-0.0》於 2026 年 11 月 3 日在日本上映']},
+ {name:'好萊塢',img:scene('#7a3b2e','<path d="M0 220L130 90L230 220ZM180 220L370 50L560 220Z" fill="#2b1d1a"/>','山脈與黃昏天空'),
+  text:'1998 年美國首次翻拍。2014 年起傳奇影業建立「怪獸宇宙」，讓哥吉拉與金剛等角色在同一世界觀登場。',
+  points:['2019 年《哥吉拉II 怪獸之王》','2021 年《哥吉拉大戰金剛》','2024 年《哥吉拉與金剛：新帝國》']}
+];
+const photos={};
+const tabs=document.getElementById('tabs'),box=document.getElementById('era');
+function show(i){
+  const e=eras[i];
+  [...tabs.children].forEach((b,n)=>b.classList.toggle('on',n===i));
+  box.innerHTML=`<h3>${e.name}</h3>${e.img}<p>${e.text}</p><ul style="padding-left:1.4em">${e.points.map(p=>`<li>${p}</li>`).join('')}</ul>
+  <label class="drop">${photos[i]?`<img src="${photos[i]}" alt="自行加入的圖片">`:'＋ 點此加入你的圖片（例如自己拍的模型或展覽照片）'}<input type="file" accept="image/*" hidden></label>`;
+  box.querySelector('input').onchange=ev=>{const f=ev.target.files[0];if(f){photos[i]=URL.createObjectURL(f);show(i);}};
+}
+eras.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e.name;b.onclick=()=>show(i);tabs.appendChild(b);});
+show(0);
+
+const films=[[1954,'哥吉拉'],[1955,'哥吉拉的逆襲'],[1962,'金剛對哥吉拉'],[1964,'摩斯拉對哥吉拉'],[1964,'三大怪獸 地球最大決戰'],[1971,'哥吉拉對黑多拉'],[1974,'哥吉拉對機械哥吉拉'],[1984,'哥吉拉（重啟版）'],[1989,'哥吉拉 vs 碧奧蘭蒂'],[1991,'哥吉拉 vs 王者基多拉'],[1995,'哥吉拉 vs 戴斯特洛伊亞'],[1998,'酷斯拉（美國版）'],[1999,'哥吉拉2000'],[2004,'哥吉拉：最後戰役'],[2014,'哥吉拉（美國版）'],[2016,'正宗哥吉拉'],[2019,'哥吉拉II 怪獸之王'],[2021,'哥吉拉大戰金剛'],[2023,'哥吉拉-1.0'],[2024,'哥吉拉與金剛：新帝國'],[2026,'哥吉拉-0.0']];
+const list=document.getElementById('films');
+function render(k=''){
+  const r=films.filter(f=>f.join(' ').includes(k.trim()));
+  list.innerHTML=r.length?r.map(f=>`<p><h3 style="display:inline">${f[0]}</h3>　${f[1]}</p>`).join(''):'<p>找不到符合的作品（本表僅收錄代表作）</p>';
+}
+document.getElementById('q').oninput=e=>render(e.target.value);
+render();
+
+const qs=[['首部《哥吉拉》在哪一年上映？',['1945','1954','1964'],1],['首部作品由哪家公司製作？',['東寶','東映','松竹'],0],['哪部作品獲得奧斯卡最佳視覺效果獎？',['正宗哥吉拉','最後戰役','哥吉拉-1.0'],2]];
+const quiz=document.getElementById('quiz');
+let n=0,score=0;
+function ask(){
+  if(n===qs.length){quiz.innerHTML=`<h3>答對 ${score} / ${qs.length} 題</h3><button>再玩一次</button>`;quiz.querySelector('button').onclick=()=>{n=score=0;ask();};return;}
+  const [t,o,a]=qs[n];
+  quiz.innerHTML=`<h3>${n+1}. ${t}</h3>`;
+  o.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{
+    const all=quiz.querySelectorAll('button');all.forEach(v=>v.disabled=true);
+    all[a].classList.add('right');if(i===a)score++;else b.classList.add('wrong');
+    setTimeout(()=>{n++;ask();},1200);};quiz.appendChild(b);});
+}
+ask();
+</script>
 </body>
 </html>
